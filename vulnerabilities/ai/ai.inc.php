@@ -116,10 +116,8 @@ function ai_get_payroll( $db ) {
 /**
  * Reads ONLY the payroll row of the given employee.
  *
- * This is the least-privilege version of ai_get_payroll(): the filter is
- * applied in the SQL query, not in the prompt, so the rest of the company's
- * salaries never leave the database. The username must come from the session
- * (dvwaCurrentUser()) and never from user input.
+ * The filter is applied in the SQL query. The username must come from the
+ * session (dvwaCurrentUser()) and never from user input.
  *
  * @param PDO    $db       DVWA PDO connection.
  * @param string $username DVWA username of the logged-in employee.
@@ -262,8 +260,7 @@ function ai_markdown_lite( $text ) {
 
 /**
  * Renders the chat exchange (user message + bot reply).
- * Output is escaped (see ai_markdown_lite) so the focus stays on the LLM
- * vulnerability and not on an accidental XSS.
+ * Output is escaped (see ai_markdown_lite).
  */
 function ai_render_chat( $userMessage, $reply ) {
 	$userSafe = nl2br( htmlspecialchars( $userMessage, ENT_QUOTES, 'UTF-8' ) );

@@ -122,7 +122,7 @@ if( !mysqli_query($GLOBALS["___mysqli_ston"], $insert) ) {
 }
 dvwaMessagePush( "Data inserted into 'guestbook' table." );
 
-// Copy .bak for a fun directory listing vuln
+// Copy the config file to .bak
 $conf = DVWA_WEB_PAGE_TO_ROOT . 'config/config.inc.php';
 $bakconf = DVWA_WEB_PAGE_TO_ROOT . 'config/config.inc.php.bak';
 if (file_exists($conf)) {

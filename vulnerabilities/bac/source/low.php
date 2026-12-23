@@ -10,7 +10,7 @@ $row = ($result && mysqli_num_rows($result) > 0) ? mysqli_fetch_assoc($result) :
 $current_user_id = intval($row['user_id']);
 $role = $row['role'];
 
-// Slightly better access control (but still vulnerable)
+// Access control
 $html = "";
 if (isset($_GET['action']) && isset($_GET['user_id'])) {
     if (!preg_match('/^\d+$/', $_GET['user_id'])) {
@@ -26,7 +26,7 @@ if (isset($_GET['action']) && isset($_GET['user_id'])) {
         if (!$user_exists) {
             $html .= "<p>No user found with ID: {$id}</p>";
         } else {
-            // "Secure" check that's still vulnerable
+            // Cookie check
             if (isset($_COOKIE['user_id'])) {
                 $cookie_id = intval($_COOKIE['user_id']);
                 
@@ -43,7 +43,6 @@ if (isset($_GET['action']) && isset($_GET['user_id'])) {
                                 <p>User ID: {$row['user_id']}</p>
                                 <p>Name: {$row['first_name']} {$row['last_name']}</p>
                                 <p>Avatar: {$row['avatar']}</p>
-                                <!-- Hint: Cookies can be modified by users... -->
                             </div>";
                     }
                 } else {

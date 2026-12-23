@@ -43,7 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
 
 $html = "
 		<p>
-		You have managed to get hold of three session tokens for an application you think is using poor cryptography to protect its secrets:
+		You have managed to get hold of three session tokens for an application:
 		</p>
 		<p>
 		<strong>Sooty (admin), session expired</strong>
@@ -81,7 +81,7 @@ To ensure your security, we use aes-128-ecb throughout our application.
 
 		<hr>
 		<p>
-		Manipulate the session tokens you have captured to log in as Sweep with admin privileges.
+		Enter a session token to log in.
 ";
 
 if ($errors != "") {

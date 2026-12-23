@@ -1,14 +1,11 @@
 # DAMN VULNERABLE WEB APPLICATION
 
-Damn Vulnerable Web Application (DVWA) is a PHP/MariaDB web application that is damn vulnerable. Its main goal is to be an aid for security professionals to test their skills and tools in a legal environment, help web developers better understand the processes of securing web applications and to aid both students & teachers to learn about web application security in a controlled class room environment.
-
-The aim of DVWA is to **practice some of the most common web vulnerabilities**, with **various levels of difficulty**, with a simple straightforward interface.
-Please note, there are **both documented and undocumented vulnerabilities** with this software. This is intentional. You are encouraged to try and discover as many issues as possible.
+Damn Vulnerable Web Application (DVWA) is a PHP/MariaDB web application.
 - - -
 
 ## WARNING!
 
-Damn Vulnerable Web Application is damn vulnerable! **Do not upload it to your hosting provider's public html folder or any Internet facing servers**, as they will be compromised. It is recommended using a virtual machine (such as [VirtualBox](https://www.virtualbox.org/) or [VMware](https://www.vmware.com/)), which is set to NAT networking mode. Inside a guest machine, you can download and install [XAMPP](https://www.apachefriends.org/) for the web server and database.
+**Do not upload it to your hosting provider's public html folder or any Internet facing servers**, as they will be compromised. It is recommended using a virtual machine (such as [VirtualBox](https://www.virtualbox.org/) or [VMware](https://www.vmware.com/)), which is set to NAT networking mode. Inside a guest machine, you can download and install [XAMPP](https://www.apachefriends.org/) for the web server and database.
 
 ### Disclaimer
 
@@ -416,8 +413,6 @@ AI_MODEL_KEY=YOUR_API_KEY
 
 **Default password = `password`**
 
-_...can easily be brute forced ;)_
-
 Login URL: <http://127.0.0.1/login.php>
 
 _Note: This will be different if you installed DVWA into a different directory._
@@ -483,7 +478,7 @@ In cases in which you want DVWA to not only be accessible exclusively from your 
 on your local network too (e.g. because you are setting up a test machine for a workshop), you
 can remove the `127.0.0.1:` from the port mapping (or replace it with you LAN IP). This way it
 will listen on all available device. The safe default should always be to only listen on your
-local loopback device. After all, it is a damn vulnerable web application, running on your machine.
+local loopback device.
 
 #### DVWA auto starts when Docker runs
 
@@ -762,14 +757,6 @@ If raising a ticket, please submit at least the following information:
 
 - - -
 
-## Tutorials
-
-I am going to try to put together some tutorial videos that walk through some of the vulnerabilities and show how to detect them and then how to exploit them. Here are the ones I've made so far:
-
-[Finding and Exploiting Reflected XSS](https://youtu.be/V4MATqtdxss)
-
-- - -
-
 ## SQLite3 SQL Injection
 
 _Support for this is limited, before raising issues, please ensure you are prepared to work on debugging, do not simply claim "it does not work"._
@@ -805,16 +792,6 @@ If you have an idea, some kind of improvement or just simply want to collaborate
 </p>
 
 - - -
-
-## Reporting Vulnerabilities
-
-To put it simply, please don't!
-
-Once a year or so, someone will submit a report for a vulnerability they've found in the app, some are well written, sometimes better than I've seen in paid pen test reports, some are just "you are missing headers, pay me".
-
-In 2023, this elevated to a whole new level when someone decided to request a CVE for one of the vulnerabities, they were given [CVE-2023-39848](https://nvd.nist.gov/vuln/detail/CVE-2023-39848). Much hilarity ensued and time was wasted getting this corrected.
-
-The app has vulnerabilities, it is deliberate. Most are the well documented ones that you work through as lessons, others are "hidden" ones, ones to find on your own. If you really want to show off your skills at finding the hidden extras, write a blog post or create a video as there are probably people out there who would be interested in learning about them and about how your found them. If you send us the link, we may even include it in the references.
 
 ## Links
 

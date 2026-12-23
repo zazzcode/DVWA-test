@@ -1,42 +1,8 @@
 # Broken Access Control Module - DVWA
 
-This module demonstrates OWASP Top 10 2021's #1 vulnerability: Broken Access Control (BAC). It provides a practical learning environment showing how access control vulnerabilities can be exploited and properly mitigated.
-
 ## Module Overview
 
-The module simulates a user profile viewing system with progressive security levels:
-
-### Security Levels
-
-#### 1. Low Security
-- Basic input validation for user ID format
-- No access control checks
-- Direct SQL queries without sanitization
-- Vulnerable to SQL injection and unauthorized access
-
-#### 2. Medium Security
-- Input validation for user ID format
-- Basic cookie-based authentication
-- Integer type casting for basic SQL injection protection
-- Vulnerable to cookie manipulation
-
-#### 3. High Security
-- Strict input validation
-- Role-based access control (RBAC)
-- Prepared statements for SQL injection prevention
-- Output encoding to prevent XSS
-- Basic security logging
-- Still vulnerable to certain timing attacks
-
-#### 4. Impossible Security
-- Comprehensive security implementation:
-  - Multi-layer input validation
-  - Rate limiting
-  - Proper RBAC implementation
-  - Prepared statements
-  - Comprehensive logging
-  - Security monitoring
-  - Suspicious activity detection
+The module simulates a user profile viewing system with progressive security levels.
 
 ## Common Security Features
 
@@ -46,12 +12,10 @@ The module simulates a user profile viewing system with progressive security lev
    - Additional validation layers in higher security levels
 
 2. Access Control
-   - Progressive implementation from none to comprehensive RBAC
    - Session validation
    - Role-based permissions
 
 3. Database Security
-   - Progression from raw queries to prepared statements
    - User role management
    - Audit logging capabilities
 
@@ -86,13 +50,10 @@ CREATE TABLE security_log (
 
 1. Input Validation Testing
    - Try non-numeric user IDs
-   - Attempt SQL injection
    - Test with special characters
 
 2. Access Control Testing
-   - Attempt to view other users' profiles
    - Test admin role functionality
-   - Try cookie manipulation
 
 3. Rate Limiting Testing
    - Make multiple rapid requests

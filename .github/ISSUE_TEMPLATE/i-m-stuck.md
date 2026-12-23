@@ -1,6 +1,6 @@
 ---
 name: I'm Stuck
-about: When you are stuck exploiting a vulnerability
+about: When you are stuck
 title: ''
 labels: 'stuck'
 assignees: ''

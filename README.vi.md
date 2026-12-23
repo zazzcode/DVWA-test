@@ -1,15 +1,12 @@
 # DAMN VULNERABLE WEB APPLICATION - ỨNG DỤNG WEB DỄ BỊ TẤN CÔNG
 
-Damn Vulnerable Web Application (DVWA) là một ứng dụng web PHP/MySQL cực kỳ dễ bị tấn công. Mục tiêu chính của ứng dụng này là hỗ trợ các chuyên gia bảo mật kiểm tra kỹ năng và công cụ của họ trong môi trường pháp lý, giúp các web dev hiểu rõ hơn về quy trình bảo mật ứng dụng web và hỗ trợ cả học sinh/sinh viên và giáo viên tìm hiểu về bảo mật ứng dụng web trong một môi trường được kiểm soát.
-
-Mục đích của DVWA là **thực hành với một số lỗ hổng web phổ biến nhất**, với **mức độ khó khác nhau** và giao diện đơn giản, dễ hiểu.
-Xin lưu ý, có **cả lỗ hổng được ghi lại và không** với phần mềm này. Đây là có chủ đích. Bạn nên thử và khám phá càng nhiều vấn đề càng tốt.
+Damn Vulnerable Web Application (DVWA) là một ứng dụng web PHP/MySQL.
 
 - - -
 
 ## Cảnh báo!
 
-Damn Vulnerable Web Application dễ bị tấn công! **Không tải nó lên folder public của nhà cung cấp dịch vụ lưu trữ của bạn hoặc bất kỳ máy chủ nào có kết nối Internet**, vì chúng sẽ bị xâm phạm. Bạn nên sử dụng máy ảo (vd như [VirtualBox](https://www.virtualbox.org/) hoặc [VMware](https://www.vmware.com/)), để sử dụng chế độ NAT networking. Trên máy khác, bạn tải và cài đặt [XAMPP](https://www.apachefriends.org/) cho web server và database.
+**Không tải nó lên folder public của nhà cung cấp dịch vụ lưu trữ của bạn hoặc bất kỳ máy chủ nào có kết nối Internet**, vì chúng sẽ bị xâm phạm. Bạn nên sử dụng máy ảo (vd như [VirtualBox](https://www.virtualbox.org/) hoặc [VMware](https://www.vmware.com/)), để sử dụng chế độ NAT networking. Trên máy khác, bạn tải và cài đặt [XAMPP](https://www.apachefriends.org/) cho web server và database.
 
 ### Tuyên bố miễn trừ trách nhiệm
 
@@ -310,8 +307,6 @@ Sau đó copy vào phần`./config/config.inc.php`:
 
 **Default password = `password`**
 
-_...có thể dễ bị brute forced ;)_
-
 Login URL: http://127.0.0.1/login.php
 
 _Lưu ý: URl này sẽ khác nếu bạn cài đặt DVWA vào một folder khác._
@@ -375,7 +370,7 @@ Trong trường hợp bạn muốn DVWA không chỉ có thể truy cập đư�
 trên mạng local của bạn (ví dụ: vì bạn đang thiết lập máy thử nghiệm cho workshop), bạn
 có thể xóa `127.0.0.1:` khỏi port mapping (hoặc thay thế nó bằng IP LAN của bạn). Bằng cách này
 sẽ nghe trên tất cả các thiết bị có sẵn. Mặc định an toàn phải luôn là chỉ listen trên
-thiết bị loopback local. Xét cho cùng, đây là một ứng dụng web dễ bị tấn công, chạy trên máy của bạn.
+thiết bị loopback local.
 
 #### DVWA tự động chạy khi Docker chạy
 
@@ -621,14 +616,6 @@ Nếu gửi ticket, vui lòng gửi ít nhất các thông tin sau:
 
 - - -
 
-## Hướng dẫn chi tiết
-
-Tôi sẽ cố gắng tập hợp một số video hướng dẫn tìm hiểu một số lỗ hổng và chỉ ra cách phát hiện chúng cũng như cách khai thác chúng. Đây là những cái tôi đã thực hiện cho đến nay:
-
-[Finding and Exploiting Reflected XSS](https://youtu.be/V4MATqtdxss)
-
-- - -
-
 ## SQLite3 SQL Injection
 
 _Hỗ trợ cho vấn đề này còn hạn chế, trước khi nêu ra vấn đề, vui lòng đảm bảo rằng bạn đã debug, không chỉ đơn giản là "nó không hoạt động"._
@@ -663,16 +650,6 @@ Nếu bạn có ý tưởng, cải tiến nào đó hoặc chỉ đơn giản l�
 </p>
 
 - - -
-
-## Báo cáo lỗ hổng
-
-Nói một cách ngắn gọn là LÀN ƠN ĐỪNG GỬI GÌ HẾT!
-
-cỨ KHOẢNG HẰNG NĂM, MỘT ai đó sẽ gửi báo cáo về lỗ hổng mà họ tìm thấy trong ứng dụng, một số được viết rất tốt, đôi khi tốt hơn những gì tôi thấy trong các báo cáo pen test có trả phí, một số chỉ là "bạn đang thiếu header kìa bạn ơi, hãy trả tiền cho tôi đê".
-
-Vào năm 2023, vấn đề đã nâng lên một tầm cao mới khi ai đó quyết định yêu cầu CVE về một lỗ hổng bảo mật, họ đã nhận được [CVE-2023-39848](https://nvd.nist.gov/vuln/detail/CVE-2023-39848). Nhiều sự cố khá vui nhộn đã xảy ra sau đó và kha khá thời gian lãng phí để sửa lỗi này.
-
-Ứng dụng này có lỗ hổng và đó là cố ý. Hầu hết là những tài liệu được ghi chép đầy đủ mà bạn xem qua như những bài học, một số khác là những tài liệu "ẩn", những tài liệu bạn có thể tự tìm thấy. Nếu bạn thực sự muốn thể hiện kỹ năng tìm kiếm các tính năng bổ sung ẩn của mình, hãy viết một bài đăng trên blog hoặc tạo video vì có thể có những người ở ngoài đó sẽ quan tâm đến việc tìm hiểu về chúng và cách bạn tìm thấy chúng. Nếu bạn gửi liên kết cho chúng tôi, chúng tôi thậm chí có thể đưa liên kết đó vào phần references.
 
 ## Link
 

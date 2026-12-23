@@ -28,8 +28,7 @@ if( isset( $_POST[ 'Login' ] ) && isset ($_POST['username']) && isset ($_POST['p
 
 	// Check to see if the user has been locked out.
 	if( ( $data->rowCount() == 1 ) && ( $row[ 'failed_login' ] >= $total_failed_login ) )  {
-		// User locked out.  Note, using this method would allow for user enumeration!
-		//$html .= "<pre><br />This account has been locked due to too many incorrect logins.</pre>";
+		// User locked out.
 
 		// Calculate when the user would be allowed to login again
 		$last_login = strtotime( $row[ 'last_login' ] );
