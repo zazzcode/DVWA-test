@@ -10,7 +10,7 @@ $html = "";
 $id = 0;
 $current_user_id = 0;
 
-// Most secure implementation with multiple layers of security
+// Handle the profile request
 if (isset($_GET['action']) && isset($_GET['user_id'])) {
     // 1. Input Validation
     if (!preg_match('/^\d+$/', $_GET['user_id'])) {

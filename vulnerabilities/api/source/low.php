@@ -11,7 +11,7 @@ $stripped_url = str_replace ("/vulnerabilities/api/", "", $request_url);
 
 $html .= "
 <p>
-	Versioning is important in APIs, running multiple versions of an API can allow for backward compatibility and can allow new services to be added without affecting existing users. The downside to keeping old versions alive is when those older versions contain vulnerabilities.
+	Versioning is important in APIs, running multiple versions of an API can allow for backward compatibility and can allow new services to be added without affecting existing users.
 </p>
 ";
 
@@ -109,9 +109,6 @@ $html .= "
 </table>
 
 
-		<p>
-			Look at the call used to create this table and see if you can exploit it to return some additional information.
-		</p>
 		<div class='success' style='display:none' id='message'>Well done, you found the password hashes.</div>
 		<script>
 			get_users();

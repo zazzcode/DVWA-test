@@ -1,14 +1,11 @@
 # DAMN VULNERABLE WEB APPLICATION
 
-Damn Vulnerable Web Application (DVWA) é um aplicativo web em PHP/MySQL que é extremamente vulnerável. Seu principal objetivo é auxiliar profissionais de segurança a testar suas habilidades e ferramentas em um ambiente legal, ajudar desenvolvedores web a entender melhor os processos de segurança de aplicações web e auxiliar tanto estudantes quanto professores a aprender sobre segurança de aplicações web em um entorno controlado em sala de aula.
-
-O objetivo do DVWA é permitir a prática de algumas das vulnerabilidades web mais comuns, com vários níveis de dificuldade, por meio de uma interface simples e direta.
-Tenha em mente que existem vulnerabilidades documentadas e não documentadas neste software. Isso é intencional. Encorajamos você a tentar descobrir o maior número possível de problemas.
+Damn Vulnerable Web Application (DVWA) é um aplicativo web em PHP/MySQL.
 - - -
 
 ## AVISO!
 
-DVWA é muito vulnerável! **Não a carregue na pasta pública html do seu provedor de hospedagem ou em qualquer servidor voltado para a Internet**, pois eles serão comprometidos. É recomendável usar uma máquina virtual (como [VirtualBox](https://www.virtualbox.org/) ou [VMware](https://www.vmware.com/)), configurada no modo de rede NAT. Dentro da máquina virtual, você pode baixar e instalar o [XAMPP](https://www.apachefriends.org/) para o servidor web e banco de dados.
+**Não a carregue na pasta pública html do seu provedor de hospedagem ou em qualquer servidor voltado para a Internet**, pois eles serão comprometidos. É recomendável usar uma máquina virtual (como [VirtualBox](https://www.virtualbox.org/) ou [VMware](https://www.vmware.com/)), configurada no modo de rede NAT. Dentro da máquina virtual, você pode baixar e instalar o [XAMPP](https://www.apachefriends.org/) para o servidor web e banco de dados.
 
 ### ISENÇÃO DE RESPONSABILIDADE
 
@@ -222,8 +219,6 @@ Dependendo do seu sistema operacional, assim como a versão do PHP, você pode d
 
 **Default password = `password`**
 
-_...Podem ser facilmente bruteforceados ;)_
-
 Login URL: http://127.0.0.1/login.php
 
 _Nota: Isso será diferente se você instalou o DVWA em um diretório diferente._
@@ -424,14 +419,6 @@ Se você estiver abrindo um chamado de suporte, por favor, forneça pelo menos a
 - As últimas 5 linhas do log de erro do servidor web logo após o erro que está relatando
 - Se for um problema de autenticação do banco de dados, siga os passos acima e tire uma captura de tela de cada etapa. Envie essas informações juntamente com uma captura de tela da seção do arquivo de configuração que mostra o usuário e a senha do banco de dados.
 - Uma descrição completa do que está acontecendo, o que você espera que aconteça e o que tentou fazer para resolver o problema. "login broken" não é suficiente para entendermos o seu problema e ajudá-lo a corrigi-lo.
-
-- - -
-
-## Tutoriais
-
-Vou tentar criar alguns vídeos tutoriais que expliquem algumas das vulnerabilidades e mostrem como detectá-las e explorá-las. Aqui estão os que eu fiz até agora:
-
-[Finding and Exploiting Reflected XSS](https://youtu.be/V4MATqtdxss)
 
 - - -
 

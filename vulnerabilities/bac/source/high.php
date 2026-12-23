@@ -16,7 +16,7 @@ $current_user_id = intval($user_info['user_id']);
 $role = $user_info['role'];
 mysqli_stmt_close($stmt);
 
-// Better access control (but still vulnerable to session fixation)
+// Access control
 $html = "";
 if (isset($_GET['action']) && isset($_GET['user_id'])) {
     if (!preg_match('/^\d+$/', $_GET['user_id'])) {
@@ -36,7 +36,7 @@ if (isset($_GET['action']) && isset($_GET['user_id'])) {
         if (!$user_exists) {
             $html .= "<p>No user found with ID: {$id}</p>";
         } else {
-            // "Secure" session-based check (but vulnerable to session fixation)
+            // Session-based check
             if (isset($_SESSION['user_id'])) {
                 $session_id = intval($_SESSION['user_id']);
 
@@ -57,7 +57,6 @@ if (isset($_GET['action']) && isset($_GET['user_id'])) {
                                 <p>Name: " . htmlspecialchars($row['first_name'], ENT_QUOTES, 'UTF-8') . " " .
                             htmlspecialchars($row['last_name'], ENT_QUOTES, 'UTF-8') . "</p>
                                 <p>Avatar: " . htmlspecialchars($row['avatar'], ENT_QUOTES, 'UTF-8') . "</p>
-                                <!-- Hint: Session management is better, but still vulnerable... -->
                             </div>";
                     }
                     mysqli_stmt_close($stmt);

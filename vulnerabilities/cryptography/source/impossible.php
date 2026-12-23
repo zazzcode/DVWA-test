@@ -52,7 +52,7 @@ $html = "
 			<textarea style='width: 600px; height: 23px'>" . htmlentities ($token_data) . "</textarea>
 		</p>
 		<p>
-			This being the impossible level, you should not be able to mess with the token in any useful way but feel free to try below.
+			You can use the form below to provide the token to access the system.
 		</p>
 		<hr>
 		<form name=\"check_token\" action=\"\">

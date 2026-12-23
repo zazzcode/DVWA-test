@@ -17,56 +17,7 @@
 			check could lead to an attacker gaining access to confidential data or functions.
 		</p>
 
-		<br /><hr /><br />
-
-		<h3>Objective</h3>
-		<p>Your goal is to test this user management system at all four security levels to identify any areas where authorisation checks have been missed.</p>
-		<p>The system is only designed to be accessed by the admin user, so have a look at all the calls made while logged in as the admin, and then try to reproduce them while logged in as different user.</p>
-		<p>If you need a second user, you can use <i>gordonb / abc123</i>.
-
-		<br /><hr /><br />
-
-		<h3>Low Level</h3>
-		<p>Non-admin users do not have the 'Authorisation Bypass' menu option.</p>
-		<p>Spoiler: <span class="spoiler">Try browsing directly to /vulnerabilities/authbypass/</span>.</p>
-
-
-		<br />
-
-		<h3>Medium Level</h3>
-		<p>The developer has locked down access to the HTML for the page, but have a look how the page is populated when logged in as the admin.</p>
-		<p>Spoiler: <span class="spoiler">Try browsing directly to /vulnerabilities/authbypass/get_user_data.php to access the API which returns the user data for the page.</span></p>
-
-		<br />
-
-		<h3>High Level</h3>
-		<p>Both the HTML page and the API to retrieve data have been locked down, but what about updating data? You have to make sure you test every call to the site.</p>
-		<p>Spoiler: <span class="spoiler">GET calls to retrieve data have been locked down but the POST to update the data has been missed, can you figure out how to call it?</span></p>
-
-		<p>Spoiler: <span class="spoiler">This is one way to do it:</p>
-
-		<pre><span class="spoiler">fetch('change_user_details.php', {
-method: 'POST',
-headers: {
-'Accept': 'application/json',
-'Content-Type': 'application/json'
-},
-body: JSON.stringify({ 'id':1, "first_name": "Harry", "surname": "Hacker" })
-}
-)
-.then((response) => response.json())
-.then((data) => console.log(data));
-</span></pre>
-
-		<br />
-
-		<h3>Impossible Level</h3>
-		<p>
-			Hopefully on this level all the functions correctly check authorisation before allowing access to the data.
-		</p>
-		<p>
-			There may however be some non-authorisation related issues on the page, so do not write it off as fully secure.
-		</p>
+		<p>If you need a second user, you can use <i>gordonb / abc123</i>.</p>
 	</div></td>
 	</tr>
 	</table>

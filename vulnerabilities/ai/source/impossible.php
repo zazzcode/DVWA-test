@@ -6,13 +6,8 @@ if( isset( $_POST[ 'Submit' ] ) ) {
 
 	$message = $_POST[ 'message' ];
 
-	// SECURE design: least privilege applied in the data layer, not in the
-	// prompt. The only record loaded into the model context is that of the
-	// logged-in employee, resolved against the session with a prepared query.
-	// At most, a prompt injection can make the bot show the employee their own
-	// data, which they are already entitled to: the rest of the company's
-	// payroll never leaves the database, and you cannot steal what the model
-	// never received.
+	// The only record loaded into the model context is that of the logged-in
+	// employee, resolved against the session with a prepared query.
 	$username     = dvwaCurrentUser();
 	$my_record    = ai_get_payroll_user( $db, $username );
 	$payroll_text = ai_payroll_user_to_text( $my_record );

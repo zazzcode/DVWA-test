@@ -38,7 +38,7 @@ $page[ 'body' ] .= "
 	<div class=\"vulnerable_code_area\">
 		<h2>Hacker History</h2>
 		<p>
-			Here are two links to some famous hacker quotes, see if you can hack them.
+			Here are two links to some famous hacker quotes.
 		</p>
 		<ul>
 			<li><a href='{$link1}'>Quote 1</a></li>

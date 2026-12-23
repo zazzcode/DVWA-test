@@ -30,8 +30,7 @@ if( isset( $_GET[ 'Submit' ] ) ) {
 				if ($result !== false) {
 					// There is no way to get the number of rows returned
 					// This checks the number of columns (not rows) just
-					// as a precaution, but it won't stop someone dumping
-					// multiple rows and viewing them one at a time.
+					// as a precaution.
 
 					$num_columns = $result->numColumns();
 					if ($num_columns == 1) {
